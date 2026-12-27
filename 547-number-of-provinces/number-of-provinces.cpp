@@ -25,12 +25,28 @@ public:
 
         int ans=0;
 vector<int> vis(n, 0);
-        for(int i=0;i<n ;i++){
-            if(!vis[i]){
+        for (int i = 0; i < n; i++) {
+            if (!vis[i]) {
                 ans++;
-                bfs(i,adj,vis);
+
+                queue<int> q;
+                q.push(i);
+                vis[i] = 1;
+
+                while (!q.empty()) {
+                    int node = q.front();
+                    q.pop();
+
+                    for (auto it : adj[node]) {
+                        if (!vis[it]) {
+                            vis[it] = 1;
+                            q.push(it);
+                        }
+                    }
+                }
             }
         }
-return ans;
+
+        return ans;
     }
 };
